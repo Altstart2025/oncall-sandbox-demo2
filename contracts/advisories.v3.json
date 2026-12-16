@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Advisory (feed v3)",
+  "type": "object",
+  "required": ["id", "region", "severity", "altitude", "issued_at"],
+  "properties": {
+    "id": { "type": "string" },
+    "region": { "type": "string" },
+    "severity": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "enum": ["low", "elevated", "high"] }
+      }
+    },
+    "altitude": { "type": "string", "description": "Altitude band, e.g. FL200-FL300 or SFC-FL100" },
+    "issued_at": { "type": "string", "format": "date-time" }
+  }
+}
